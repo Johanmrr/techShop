@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link as Anchor } from "react-router-dom";
 import './ProductosMain.css'
 import baseURL from '../../url';
+import moneda from '../../moneda';
 export default function ProductosMain() {
     const [productos, setProductos] = useState([]);
 
@@ -54,7 +55,7 @@ export default function ProductosMain() {
                             <td style={{
                                 color: '#008000',
                             }}>
-                                ${`${item?.precio}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
+                                {moneda} {`${item?.precio}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
                             </td>
 
                             <td style={{

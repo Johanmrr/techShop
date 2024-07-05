@@ -10,13 +10,16 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import baseURL from '../../url';
 import NewProduct from '../NewProduct/NewProduct';
+import moneda from '../../moneda';
 export default function ProductosData() {
     const [productos, setProductos] = useState([]);
     const [modalVisible, setModalVisible] = useState(false);
     const [nuevoTitulo, setNuevoTitulo] = useState('');
     const [nuevaDescripcion, setNuevaDescripcion] = useState('');
     const [nuevoPrecio, setNuevoPrecio] = useState('');
+    const [nuevoPrecioAnterior, setNuevoPrecioAnterior] = useState(0);
     const [nuevaCategoria, setNuevaCategoria] = useState('');
+    const [nuevaSubCategoria, setNuevaSubCategoria] = useState('');
     const [producto, setProducto] = useState({});
     const [modalImagenVisible, setModalImagenVisible] = useState(false);
     const [imagenSeleccionada, setImagenSeleccionada] = useState('');
@@ -25,6 +28,7 @@ export default function ProductosData() {
     const [filtroCategoria, setFiltroCategoria] = useState('');
     const [filtroCategoria2, setFiltroCategoria2] = useState('');
     const [filtroMasVendido, setFiltroMasVendido] = useState('');
+    const [filtroSubCategoria, setFiltroSubCategoria] = useState('');
     const [ordenInvertido, setOrdenInvertido] = useState(false);
     const [imagenPreview, setImagenPreview] = useState(null);
     const [imagenPreview2, setImagenPreview2] = useState(null);
@@ -37,8 +41,18 @@ export default function ProductosData() {
     const [selectedSection, setSelectedSection] = useState('texto');
     const [nuevoMasVendido, setNuevoMasVendido] = useState('');
     const [categorias, setCategoras] = useState([]);
-
-
+    const [item1, setItem1] = useState('');
+    const [item2, setItem2] = useState('');
+    const [item3, setItem3] = useState('');
+    const [item4, setItem4] = useState('');
+    const [item5, setItem5] = useState('');
+    const [item6, setItem6] = useState('');
+    const [item7, setItem7] = useState('');
+    const [item8, setItem8] = useState('');
+    const [item9, setItem9] = useState('');
+    const [item10, setItem10] = useState('');
+    const [nuevoStock, setNuevoStock] = useState('');
+    const [subcategorias, setSubCategorias] = useState([]);
     const cerrarModalImagen = () => {
         setModalImagenVisible(false);
     };
@@ -58,7 +72,21 @@ export default function ProductosData() {
         setNuevoTitulo(producto.titulo);
         setNuevaDescripcion(producto.descripcion);
         setNuevoPrecio(producto.precio);
-
+        setNuevoMasVendido(producto.masVendido)
+        setNuevaCategoria(producto.categoria)
+        setItem1(producto.item1);
+        setItem2(producto.item2);
+        setItem3(producto.item3);
+        setItem4(producto.item4);
+        setItem5(producto.item5);
+        setItem6(producto.item6);
+        setItem7(producto.item7);
+        setItem8(producto.item8);
+        setItem9(producto.item9);
+        setItem10(producto.item10);
+        setNuevoPrecioAnterior(producto.precioAnterior)
+        setNuevoStock(producto.stock)
+        setNuevaSubCategoria(producto.subcategoria);
     }, [producto]);
 
     const cargarProductos = () => {
@@ -111,6 +139,8 @@ export default function ProductosData() {
         setNuevoTitulo(item.titulo);
         setNuevaDescripcion(item.descripcion);
         setNuevoPrecio(item.precio);
+        setNuevaCategoria(producto.categoria);
+        setNuevaSubCategoria(producto.subcategoria);
         setModalVisible(true);
     };
 
@@ -124,7 +154,8 @@ export default function ProductosData() {
         const categoriaMatch = !filtroCategoria || item.categoria.includes(filtroCategoria);
         const masVendidoMatch = !filtroMasVendido || item.masVendido.includes(filtroMasVendido);
         const categoriasMatch = !filtroCategoria2 || item.categoria.includes(filtroCategoria2);
-        return idMatch && tituloMatch && categoriaMatch && masVendidoMatch && categoriasMatch;
+        const subcategoriasMatch = !filtroSubCategoria || item.subcategoria.includes(filtroSubCategoria);
+        return idMatch && tituloMatch && categoriaMatch && masVendidoMatch && categoriasMatch && subcategoriasMatch;
     });
 
     const descargarExcel = () => {
@@ -196,6 +227,19 @@ export default function ProductosData() {
             nuevoPrecio: nuevoPrecio !== '' ? nuevoPrecio : producto.precio,
             nuevaCategoria: nuevaCategoria !== '' ? nuevaCategoria : producto.categoria,
             masVendido: nuevoMasVendido !== '' ? nuevoMasVendido : producto.masVendido,
+            item1: item1 !== undefined ? item1 : producto.item1,
+            item2: item2 !== undefined ? item2 : producto.item2,
+            item3: item3 !== undefined ? item3 : producto.item3,
+            item4: item4 !== undefined ? item4 : producto.item4,
+            item5: item5 !== undefined ? item5 : producto.item5,
+            item6: item6 !== undefined ? item6 : producto.item6,
+            item7: item7 !== undefined ? item7 : producto.item7,
+            item8: item8 !== undefined ? item8 : producto.item8,
+            item9: item9 !== undefined ? item9 : producto.item9,
+            item10: item10 !== undefined ? item10 : producto.item10,
+            precioAnterior: nuevoPrecioAnterior !== 0 ? nuevoPrecioAnterior : producto.precioAnterior,
+            stock: nuevoStock !== '' ? nuevoStock : producto.stock,
+            nuevaSubCategoria: nuevaSubCategoria !== '' ? nuevaSubCategoria : producto.subcategoria,
         };
 
         fetch(`${baseURL}/productoTextPut.php?idProducto=${idProducto}`, {
@@ -297,7 +341,7 @@ export default function ProductosData() {
 
     useEffect(() => {
         cargarCategoria();
-
+        cargarSubCategoria()
     }, []);
 
 
@@ -311,6 +355,17 @@ export default function ProductosData() {
                 console.log(data.categorias)
             })
             .catch(error => console.error('Error al cargar contactos:', error));
+    };
+    const cargarSubCategoria = () => {
+        fetch(`${baseURL}/subCategoriaGet.php`, {
+            method: 'GET',
+        })
+            .then(response => response.json())
+            .then(data => {
+                setSubCategorias(data.subcategorias || []);
+                console.log(data.subcategorias)
+            })
+            .catch(error => console.error('Error al cargar subcategorias:', error));
     };
     return (
         <div>
@@ -340,6 +395,17 @@ export default function ProductosData() {
                             {
                                 categorias.map(item => (
                                     <option value={item?.categoria}>{item?.categoria}</option>
+                                ))
+                            }
+
+                        </select>
+                    </div>
+                    <div className='inputsColumn'>
+                        <select value={filtroSubCategoria} onChange={(e) => setFiltroSubCategoria(e.target.value)}>
+                            <option value="">Subcategorias</option>
+                            {
+                                subcategorias.map(item => (
+                                    <option value={item?.subcategoria}>{item?.subcategoria}</option>
                                 ))
                             }
 
@@ -443,6 +509,20 @@ export default function ProductosData() {
                                     </select>
                                 </fieldset>
                                 <fieldset>
+                                    <legend>Subcategoria</legend>
+                                    <select
+                                        value={nuevaSubCategoria !== '' ? nuevaSubCategoria : producto.subcategoria}
+                                        onChange={(e) => setNuevaSubCategoria(e.target.value)}
+                                    >
+                                        <option value={producto.subcategoria}>{producto.subcategoria}</option>
+                                        {
+                                            subcategorias.map(item => (
+                                                <option value={item?.subcategoria}>{item?.subcategoria}</option>
+                                            ))
+                                        }
+                                    </select>
+                                </fieldset>
+                                <fieldset>
                                     <legend>Más vendido</legend>
                                     <select
                                         value={nuevoMasVendido !== '' ? nuevoMasVendido : producto.masVendido}
@@ -453,12 +533,152 @@ export default function ProductosData() {
                                         <option value="no">No</option>
                                     </select>
                                 </fieldset>
+                                <fieldset>
+                                    <legend>Stock</legend>
+
+                                    <input
+                                        type="number"
+                                        value={nuevoStock !== '' ? nuevoStock : producto.stock}
+                                        onChange={(e) => setNuevoStock(e.target.value)}
+                                    />
+                                </fieldset>
+                                <fieldset>
+                                    <legend>Precio anterior</legend>
+                                    <input
+                                        type="number"
+                                        value={nuevoPrecioAnterior !== '' ? nuevoPrecioAnterior : producto.precioAnterior}
+                                        onChange={(e) => setNuevoPrecioAnterior(e.target.value)}
+                                    />
+                                </fieldset>
+                                <div className='items'>
+                                    <fieldset>
+                                        <legend>Item 1</legend>
+                                        <input
+                                            type="text"
+                                            id="item1"
+                                            name="item1"
+                                            required
+                                            value={item1}
+                                            onChange={(e) => setItem1(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 2</legend>
+                                        <input
+                                            type="text"
+                                            id="item2"
+                                            name="item2"
+                                            required
+                                            value={item2}
+                                            onChange={(e) => setItem2(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 3</legend>
+                                        <input
+                                            type="text"
+                                            id="item3"
+                                            name="item3"
+                                            required
+                                            value={item3}
+                                            onChange={(e) => setItem3(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 4</legend>
+                                        <input
+                                            type="text"
+                                            id="item4"
+                                            name="item4"
+                                            required
+                                            value={item4}
+                                            onChange={(e) => setItem4(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 5</legend>
+                                        <input
+                                            type="text"
+                                            id="item5"
+                                            name="item5"
+                                            required
+                                            value={item5}
+                                            onChange={(e) => setItem5(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 6</legend>
+                                        <input
+                                            type="text"
+                                            id="item6"
+                                            name="item6"
+                                            required
+                                            value={item6}
+                                            onChange={(e) => setItem6(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 7</legend>
+                                        <input
+                                            type="text"
+                                            id="item7"
+                                            name="item7"
+                                            required
+                                            value={item7}
+                                            onChange={(e) => setItem7(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 8</legend>
+                                        <input
+                                            type="text"
+                                            id="item8"
+                                            name="item8"
+                                            required
+                                            value={item8}
+                                            onChange={(e) => setItem8(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 9</legend>
+                                        <input
+                                            type="text"
+                                            id="item9"
+                                            name="item9"
+                                            required
+                                            value={item9}
+                                            onChange={(e) => setItem9(e.target.value)}
+                                        />
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Item 10</legend>
+                                        <input
+                                            type="text"
+                                            id="item10"
+                                            name="item10"
+                                            required
+                                            value={item10}
+                                            onChange={(e) => setItem10(e.target.value)}
+                                        />
+                                    </fieldset>
+
+
+                                </div>
                             </div>
 
 
 
 
-                            <button className='btnSave' onClick={() => handleUpdateText(producto.idProducto)} >Guardar cambios</button>
+                            <button className='btnPost' onClick={() => handleUpdateText(producto.idProducto)} >Guardar </button>
 
                         </div>
 
@@ -545,7 +765,7 @@ export default function ProductosData() {
                             </fieldset>
 
 
-                            <button className='btnSave' onClick={() => handleEditarImagenBanner(producto.idProducto)}>Guardar cambios</button>
+                            <button className='btnPost' onClick={() => handleEditarImagenBanner(producto.idProducto)}>Guardar </button>
 
                         </div>
 
@@ -581,7 +801,7 @@ export default function ProductosData() {
                                 <td style={{
                                     color: '#008000',
                                 }}>
-                                    ${`${item?.precio}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
+                                    {moneda} {`${item?.precio}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
                                 </td>
 
                                 <td style={{
