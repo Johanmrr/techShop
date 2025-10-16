@@ -94,7 +94,7 @@ export default function Favoritos() {
                                             <div className='cardProductCartText'>
                                                 <h3>{producto.titulo}</h3>
                                                 <span>{producto.categoria}</span>
-                                                <strong> {moneda} {producto?.precio?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</strong>
+                                                <strong>{moneda} {Number(producto?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</strong>
 
                                             </div>
                                             <button onClick={() => eliminarProducto(id)} className='deleteFav'><FontAwesomeIcon icon={faHeart} /></button>

@@ -232,10 +232,14 @@ export default function Products() {
                                                             <h4>{item.titulo}</h4>
                                                             <span>{item.descripcion}</span>
                                                             <div className='deFLexPrice'>
-                                                                <h5> {moneda} {String(item?.precio)?.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                                <h5>
+                                                                    {moneda} {Number(item?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                                                </h5>
                                                                 {
                                                                     (item.precioAnterior !== 0 && item.precioAnterior !== undefined) && (
-                                                                        <h5 className='precioTachado'>{moneda} {`${item?.precioAnterior}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                                        <h5 className='precioTachado'>
+                                                                            {moneda} {Number(item?.precioAnterior).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                                                        </h5>
                                                                     )
                                                                 }
                                                             </div>
@@ -277,10 +281,14 @@ export default function Products() {
                                                             <h4>{item.titulo}</h4>
                                                             <span>{item.descripcion}</span>
                                                             <div className='deFLexPrice'>
-                                                                <h5> {moneda} {String(item?.precio)?.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                                <h5>
+                                                                    {moneda} {Number(item?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                                                </h5>
                                                                 {
                                                                     (item.precioAnterior !== 0 && item.precioAnterior !== undefined) && (
-                                                                        <h5 className='precioTachado'>{moneda} {`${item?.precioAnterior}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                                        <h5 className='precioTachado'>
+                                                                            {moneda} {Number(item?.precioAnterior).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                                                        </h5>
                                                                     )
                                                                 }
                                                             </div>
@@ -312,10 +320,14 @@ export default function Products() {
                                                 <h4>{item.titulo}</h4>
                                                 <span>{item.descripcion}</span>
                                                 <div className='deFLexPrice'>
-                                                    <h5> {moneda} {String(item?.precio)?.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                    <h5>
+                                                        {moneda} {Number(item?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                                    </h5>
                                                     {
                                                         (item.precioAnterior !== 0 && item.precioAnterior !== undefined) && (
-                                                            <h5 className='precioTachado'>{moneda} {`${item?.precioAnterior}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                            <h5 className='precioTachado'>
+                                                                {moneda} {Number(item?.precioAnterior).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                                            </h5>
                                                         )
                                                     }
                                                 </div>

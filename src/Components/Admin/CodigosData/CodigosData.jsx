@@ -81,7 +81,8 @@ export default function CodigosData() {
                             <tr key={item.idCodigo}>
                                 <td>{item.idCodigo}</td>
                                 <td>{item.codigo}</td>
-                                <td style={{ color: 'green' }}>{moneda} {item.descuento?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</td>
+                                <td style={{ color: 'green' }}>{moneda} {Number(item.descuento).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</td>
+
                                 <td>
                                     <button className='eliminar' onClick={() => eliminarCodigo(item.idCodigo)}>
                                         <FontAwesomeIcon icon={faTrash} />

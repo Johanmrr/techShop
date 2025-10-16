@@ -798,11 +798,10 @@ export default function ProductosData() {
                                 <td>{item.titulo}</td>
                                 <td>{item.descripcion}</td>
 
-                                <td style={{
-                                    color: '#008000',
-                                }}>
-                                    {moneda} {`${item?.precio}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
+                                <td style={{ color: '#008000' }}>
+                                    {moneda} {Number(item?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                                 </td>
+
 
                                 <td style={{
                                     color: '#DAA520',

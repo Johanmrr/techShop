@@ -1,3 +1,3 @@
-const moneda = '$';
+const moneda = 'RD$';
 
 export default moneda;

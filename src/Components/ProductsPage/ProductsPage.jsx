@@ -64,6 +64,7 @@ export default function ProductsPage() {
         setPrecioActual(precio);
     };
 
+
     const handleItemSelect = (item) => {
         if (item === "") {
             setSelectedItems([]);
@@ -163,7 +164,8 @@ export default function ProductsPage() {
                                 value={precioActual}
                                 onChange={handlePrecioChange}
                             />
-                            <div>{moneda} {precioActual.toLocaleString()}</div>
+                            <div>{moneda} {precioActual.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</div>
+
                         </div>
 
                     </div>
@@ -183,13 +185,14 @@ export default function ProductsPage() {
                                         <h4>{item.titulo}</h4>
                                         <span>{item.subcategoria}</span>
                                         <div className='deFLexPrice'>
-                                            <h5> {moneda} {String(item?.precio)?.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                            <h5>{moneda} {Number(item?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</h5>
                                             {
                                                 (item.precioAnterior !== 0 && item.precioAnterior !== undefined) && (
-                                                    <h5 className='precioTachado'>{moneda} {`${item?.precioAnterior}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                                    <h5 className='precioTachado'>{moneda} {Number(item?.precioAnterior).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</h5>
                                                 )
                                             }
                                         </div>
+
 
                                     </div>
                                 </Anchor>

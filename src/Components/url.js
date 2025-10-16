@@ -1,3 +1,3 @@
-const baseURL = 'https://indumentaria.faugetdigital.shop/';
+const baseURL = 'https://techshop.icu/';
 
 export default baseURL;

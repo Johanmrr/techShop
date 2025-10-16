@@ -73,9 +73,9 @@ try {
         idProducto INT(11) AUTO_INCREMENT PRIMARY KEY,
         descripcion TEXT NOT NULL,
         titulo VARCHAR(255) NOT NULL,
-        precio INT(100) NOT NULL,
-        categoria VARCHAR(30) NOT NULL,
-        subcategoria VARCHAR(30) NOT NULL,
+        precio DECIMAL(10,2) NOT NULL,
+        categoria VARCHAR(100) NOT NULL,
+        subcategoria VARCHAR(100) NOT NULL,
         masVendido VARCHAR(30) NOT NULL,
         imagen1 VARCHAR(900),
         imagen2 VARCHAR(900),
@@ -91,7 +91,7 @@ try {
         item8 VARCHAR(255),
         item9 VARCHAR(255),
         item10 VARCHAR(255),
-        precioAnterior INT(100) NOT NULL,
+         precioAnterior DECIMAL(10,2) NOT NULL,
         stock INT(255) NOT NULL,
         createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )";
@@ -115,7 +115,7 @@ try {
     $consultaCodigos = "CREATE TABLE IF NOT EXISTS `codigos` (
     idCodigo INT(11) AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(50) NOT NULL,
-    descuento INT(20) DEFAULT 0
+    descuento DECIMAL(10,2) NOT NULL
     )";
     crearTablaSiNoExiste($conexion, 'codigos', $consultaCodigos);
 

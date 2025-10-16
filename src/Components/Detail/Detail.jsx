@@ -307,12 +307,13 @@ export default function Detail() {
             totalPriceWithDiscount = 0; // O cualquier otro manejo que desees
         }
 
-        const formattedTotalPrice = totalPriceWithDiscount?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        const formattedTotalPrice = Number(totalPriceWithDiscount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
 
         const phoneNumber = `${contactos.telefono}`;
 
         const cartDetails = cartItems.map((item) => (
-            `\n*${item.titulo}* \n Cantidad: ${item.cantidad} \n ${item?.item}\n Precio: ${moneda} ${item.precio?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}\n`
+            `\n*${item.titulo}* \nCantidad: ${item.cantidad} \n${item?.item}\nPrecio: ${moneda} ${Number(item.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}\n`
         ));
 
         let noteMessage = '';
@@ -329,9 +330,7 @@ export default function Detail() {
             noteMessage += `\nNota: ${noteText}`;
         }
         if (codigo.trim() !== '') {
-            noteMessage += `\nCodigo : ${codigo}
-            \nDescuento de : ${moneda} ${descuentoActualizado?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
-            `;
+            noteMessage += `\nCódigo: ${codigo}\nDescuento de: ${moneda} ${Number(descuentoActualizado).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}\n`;
         }
 
         const paymentMessage = paymentMethod === 'efectivo' ? 'Pago en efectivo' : 'Pago por transferencia bancaria';
@@ -504,18 +503,17 @@ export default function Detail() {
 
                     <div className='deFLexPrice'>
                         <h5 className="price">
-                            {moneda} {String(producto?.precio)?.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
-
+                            {moneda} {Number(producto?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                         </h5>
-
                         {
                             (producto?.precioAnterior !== 0 && producto?.precioAnterior !== undefined) && (
-                                <h5 className='precioTachadoDetail'> {moneda} {`${producto?.precioAnterior}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h5>
+                                <h5 className='precioTachadoDetail'>
+                                    {moneda} {Number(producto?.precioAnterior).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                </h5>
                             )
                         }
-
-
                     </div>
+
                     <p>{producto.descripcion}</p>
                     <div className='itemsDetail'>
                         {producto && items.length > 0 && items.map((item, index) => (
@@ -606,7 +604,8 @@ export default function Detail() {
                                                             <span key={index}> {sabor}</span>
                                                         ))}
                                                     </span>
-                                                    <strong> {moneda} {item?.precio?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</strong>
+                                                    <strong>{moneda} {Number(item?.precio).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</strong>
+
                                                 </div>
                                                 <div className='deColumn'>
                                                     <button onClick={() => removeFromCart(item.idProducto)} className='deleteCart'>  <FontAwesomeIcon icon={faTrash} /></button>
@@ -622,7 +621,7 @@ export default function Detail() {
                                 )}
                             </div>
                             <div className='deColumnCart'>
-                                <h4>Total:  {moneda} {totalPrice?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</h4>
+                                <h4>Total: {moneda} {Number(totalPrice).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</h4>
 
                                 <div className='deFLexBtns'>
 
